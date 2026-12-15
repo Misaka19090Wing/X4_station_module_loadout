@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Italiano. Page id 20261212 riservato a questa estensione.
+     Nomi presi dal gioco perché le parole a schermo siano quelle del piano di
+     costruzione: Torretta/Torrette (1001,9001 / 1001,1319),
+     Scudo/Scudi (1001,2 / 1001,13205), Modulo (1001,56),
+     Applica (1001,12704), Quantità (1001,1202) e il nome del pulsante stesso,
+     Conferma modifiche ai moduli (1001,7919). -->
+<diff>
+  <add sel="/language">
+    <page id="20261212" title="Armamento dei moduli" descr="Impostare torrette e scudi di tutti i moduli di una stazione in una volta" voice="no">
+      <t id="1">Armamento dei moduli</t>
+      <t id="2">Torretta</t>
+      <t id="3">Scudo</t>
+      <t id="4">Applica</t>
+      <t id="5">Equipaggia ogni modulo della stazione che può montarlo; poi conferma le modifiche ai moduli</t>
+      <t id="6">Non modificare</t>
+      <t id="7">Modulo</t>
+      <t id="8">Torrette</t>
+      <t id="9">Scudi</t>
+      <t id="10">Scegli una torretta, uno scudo o entrambi.</t>
+      <t id="11">Moduli modificati: %s</t>
+      <t id="12">Moduli non modificati: %s</t>
+      <t id="13">Nessun modulo di questa stazione ha slot per torrette o scudi.</t>
+      <t id="14">L'equipaggiamento viene scritto nel piano di costruzione. Conferma le modifiche ai moduli per costruirlo.</t>
+      <t id="15">Quantità</t>
+      <t id="16">Nascondi il pannello dell'armamento dei moduli</t>
+      <t id="17">Mostra il pannello dell'armamento dei moduli</t>
+    </page>
+  </add>
+</diff>

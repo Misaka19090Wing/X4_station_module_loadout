@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Español. Page id 20261212 reservada para esta extensión.
+     Nombres tomados del juego para que las palabras en pantalla sean las del
+     plan de construcción: Torreta/Torretas (1001,9001 / 1001,1319),
+     Escudo/Escudos (1001,2 / 1001,13205), Módulo (1001,56),
+     Aplicar (1001,12704), Cantidad (1001,1202) y el nombre del propio botón,
+     Confirmar cambios del módulo (1001,7919). -->
+<diff>
+  <add sel="/language">
+    <page id="20261212" title="Armamento de módulos" descr="Configurar las torretas y los escudos de todos los módulos de una estación a la vez" voice="no">
+      <t id="1">Armamento de módulos</t>
+      <t id="2">Torreta</t>
+      <t id="3">Escudo</t>
+      <t id="4">Aplicar</t>
+      <t id="5">Equipa cada módulo de la estación que pueda llevarlo; después, confirma los cambios del módulo</t>
+      <t id="6">No cambiar</t>
+      <t id="7">Módulo</t>
+      <t id="8">Torretas</t>
+      <t id="9">Escudos</t>
+      <t id="10">Elige una torreta, un escudo o ambos.</t>
+      <t id="11">Módulos modificados: %s</t>
+      <t id="12">Módulos sin modificar: %s</t>
+      <t id="13">Ningún módulo de esta estación tiene ranuras de torretas o escudos.</t>
+      <t id="14">El equipo se escribe en el plan de construcción. Confirma los cambios del módulo para construirlo.</t>
+      <t id="15">Cantidad</t>
+      <t id="16">Ocultar el panel de armamento de módulos</t>
+      <t id="17">Mostrar el panel de armamento de módulos</t>
+    </page>
+  </add>
+</diff>

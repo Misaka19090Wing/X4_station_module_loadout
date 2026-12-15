@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Strings for the language-independent fallback. Every string the player reads
+     is a {page,id} pair resolved from here; no English literal appears in the Lua.
+
+     Page id 20261212 is claimed for this extension. Checked against the loose
+     t-files in this install and no other page uses it. -->
+<diff>
+  <add sel="/language">
+    <page id="20261212" title="Station Module Loadout" descr="Batch turret and shield configuration for station modules" voice="no">
+      <t id="1">Station Module Loadout</t>
+      <t id="2">Turret</t>
+      <t id="3">Shield</t>
+      <t id="4">Apply</t>
+      <t id="5">Equip every module of the station that can take this equipment, then confirm the module changes</t>
+      <t id="6">Do not change</t>
+      <t id="7">Module</t>
+      <t id="8">Turrets</t>
+      <t id="9">Shields</t>
+      <t id="10">Choose a turret, a shield, or both.</t>
+      <t id="11">Modules changed: %s</t>
+      <t id="12">Modules not changed: %s</t>
+      <t id="13">No module of this station has turret or shield slots.</t>
+      <t id="14">The equipment is written into the construction plan. Confirm the module changes to build it.</t>
+      <t id="15">Amount</t>
+      <t id="16">Hide the module loadout panel</t>
+      <t id="17">Show the module loadout panel</t>
+    </page>
+  </add>
+</diff>

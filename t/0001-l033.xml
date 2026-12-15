@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Français. Page id 20261212 réservée à cette extension.
+     Noms repris du jeu pour que les mots affichés soient ceux du plan de
+     construction : Tourelle/Tourelles (1001,9001 / 1001,1319),
+     Bouclier/Boucliers (1001,2 / 1001,13205), Module (1001,56),
+     Appliquer (1001,12704), Quantité (1001,1202) et le nom du bouton lui-même,
+     Confirmer les modifications du module (1001,7919). -->
+<diff>
+  <add sel="/language">
+    <page id="20261212" title="Armement des modules" descr="Régler les tourelles et les boucliers de tous les modules d'une station d'un coup" voice="no">
+      <t id="1">Armement des modules</t>
+      <t id="2">Tourelle</t>
+      <t id="3">Bouclier</t>
+      <t id="4">Appliquer</t>
+      <t id="5">Équipe chaque module de la station pouvant recevoir cet équipement ; confirmez ensuite les modifications du module</t>
+      <t id="6">Ne pas modifier</t>
+      <t id="7">Module</t>
+      <t id="8">Tourelles</t>
+      <t id="9">Boucliers</t>
+      <t id="10">Choisissez une tourelle, un bouclier, ou les deux.</t>
+      <t id="11">Modules modifiés : %s</t>
+      <t id="12">Modules non modifiés : %s</t>
+      <t id="13">Aucun module de cette station n'a d'emplacements de tourelles ou de boucliers.</t>
+      <t id="14">L'équipement est inscrit dans le plan de construction. Confirmez les modifications du module pour le construire.</t>
+      <t id="15">Quantité</t>
+      <t id="16">Masquer le panneau d'armement des modules</t>
+      <t id="17">Afficher le panneau d'armement des modules</t>
+    </page>
+  </add>
+</diff>

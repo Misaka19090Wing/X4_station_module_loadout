@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Deutsch. Page id 20261212 ist für diese Erweiterung reserviert.
+     Nomen aus dem Spiel übernommen, damit die Wörter auf dem Bildschirm mit
+     denen des Bauplans übereinstimmen: Geschützturm/Geschütztürme (1001,9001 /
+     1001,1319), Schild/Schilde (1001,2 / 1001,13205), Modul (1001,56),
+     Anwenden (1001,12704), Menge (1001,1202) und der Name der Schaltfläche
+     selbst, Moduländerungen übernehmen (1001,7919). -->
+<diff>
+  <add sel="/language">
+    <page id="20261212" title="Stationsmodul-Bewaffnung" descr="Geschütztürme und Schilde aller Module einer Station auf einmal setzen" voice="no">
+      <t id="1">Stationsmodul-Bewaffnung</t>
+      <t id="2">Geschützturm</t>
+      <t id="3">Schild</t>
+      <t id="4">Anwenden</t>
+      <t id="5">Rüstet jedes Modul der Station, das diese Ausrüstung aufnehmen kann, damit aus; danach Moduländerungen übernehmen</t>
+      <t id="6">Nicht ändern</t>
+      <t id="7">Modul</t>
+      <t id="8">Geschütztürme</t>
+      <t id="9">Schilde</t>
+      <t id="10">Geschützturm, Schild oder beides wählen.</t>
+      <t id="11">Geänderte Module: %s</t>
+      <t id="12">Nicht geänderte Module: %s</t>
+      <t id="13">Kein Modul dieser Station hat Geschützturm- oder Schildplätze.</t>
+      <t id="14">Die Ausrüstung steht im Bauplan. Moduländerungen übernehmen, um sie zu bauen.</t>
+      <t id="15">Menge</t>
+      <t id="16">Panel für Modulbewaffnung ausblenden</t>
+      <t id="17">Panel für Modulbewaffnung einblenden</t>
+    </page>
+  </add>
+</diff>

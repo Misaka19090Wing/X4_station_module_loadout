@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One Lua file, one environment. It injects a table into the vanilla station
+     build menu (menu_station_configuration) and states that menu's own two game
+     addons as dependencies, because it reads Helper and wraps that menu's frame.
+
+     No extension-level <dependency>: nothing here needs another mod. -->
+<addon name="station_module_loadout" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="../../ui/core/addon.xsd">
+  <environment type="menus">
+    <file name="ui/ml_fitter.lua" />
+    <dependency name="ego_detailmonitorhelper" />
+    <dependency name="ego_detailmonitor" />
+  </environment>
+</addon>
