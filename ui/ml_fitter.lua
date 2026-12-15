@@ -292,8 +292,15 @@ local function x4sml_apply_one(menu, entry)
     local turret, shield = x4sml_read_groups(entry.component or 0, entry.macro)
     if #turret == 0 and #shield == 0 then return false end
 
-    local load = ffi.new("UILoadout")
-    C.GetConstructionMapItemLoadout2(load, menu.holomap, entry.idx, menu.container, entry.component or 0)
+    -- GetConstructionMapItemLoadout2 writes into buffers sized by the Counts
+    -- call, so the struct must be allocated by Helper.getLoadoutHelper exactly
+    -- as vanilla's refreshConstructionPlan does (:3469). A zeroed UILoadout has
+    -- a NULL group buffer, the engine writes nothing into it, convertLoadout
+    -- then reports every group as empty, and Replace all off still overwrote
+    -- installed equipment.
+    local load = Helper.getLoadoutHelper(C.GetConstructionMapItemLoadout2,
+        C.GetConstructionMapItemLoadoutCounts2, menu.holomap, entry.idx,
+        menu.container, entry.component or 0)
     -- Everything the module already carries, so the types this panel does not
     -- touch (ammo, drones) survive the write untouched.
     local plan = Helper.convertLoadout(entry.component or 0, entry.macro, load, nil, "UILoadout")
@@ -322,8 +329,12 @@ local function x4sml_apply_one(menu, entry)
                     changed = true
                 end
             elseif want and x4sml_fits(entry.component or 0, entry.macro, g, grouptype, want) then
-                -- Without Replace, a group that already holds equipment keeps it.
-                if replace or macro == "" then
+                -- Without Replace, a group that already holds equipment keeps it:
+                -- the plan says so, or the built module itself still carries
+                -- equipment in the group.
+                local live = ((entry.component or 0) ~= 0)
+                    and type(g.macro) == "string" and g.macro ~= ""
+                if replace or (macro == "" and not live) then
                     if macro ~= want or count ~= g.total then changed = true end
                     macro, count = want, g.total
                 end
