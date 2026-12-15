@@ -25,6 +25,9 @@
       <t id="15">Cantidad</t>
       <t id="16">Ocultar el panel de armamento de módulos</t>
       <t id="17">Mostrar el panel de armamento de módulos</t>
+      <t id="18">Reemplazar todo</t>
+      <t id="19">Activado: reemplaza también torretas y escudos ya instalados y ofrece Vaciar. Desactivado: solo rellena los huecos vacíos.</t>
+      <t id="20">Vaciar (quitar todo)</t>
     </page>
   </add>
 </diff>

@@ -25,6 +25,9 @@
       <t id="15">Quantité</t>
       <t id="16">Masquer le panneau d'armement des modules</t>
       <t id="17">Afficher le panneau d'armement des modules</t>
+      <t id="18">Tout remplacer</t>
+      <t id="19">Activé : remplace aussi les tourelles et boucliers déjà installés et propose Tout effacer. Désactivé : ne remplit que les emplacements vides.</t>
+      <t id="20">Tout effacer</t>
     </page>
   </add>
 </diff>

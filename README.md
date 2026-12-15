@@ -4,7 +4,7 @@ An extension for **X4: Foundations** that sets the turrets and shields of every
 module of a station at once, from inside the vanilla station build menu.
 
 - **Author:** EterTaIn9_
-- **Version:** 1.10
+- **Version:** 1.20
 - **Source:** https://github.com/Misaka19090Wing/X4_station_module_loadout
 - **UI technique by:** GHOSTau (see [Credits](#credits))
 - **Requires:** X4: Foundations (base game). No other mods, no DLC.
@@ -21,15 +21,19 @@ and/or one shield to every module of the station that can take it.
    icon bar to show it.
 3. Choose a turret, a shield, or both. Only equipment you own blueprints for is
    listed, and only where it fits at least one module of this station.
-4. Press **Apply**. Every module with turret or shield slots gets that
-   equipment, in every slot.
-5. Confirm the module changes with the game's own button, as after any hand
+4. Press **Apply**. By default only empty slots are filled.
+5. Tick **Replace all** to overwrite equipment that is already installed: every
+   compatible slot is then set to the chosen equipment and filled. While it is
+   ticked, both dropdowns also offer **Clear**, which removes all turrets and/or
+   shields from every module of the station.
+6. Confirm the module changes with the game's own button, as after any hand
    edit. The game prices the equipment and your builder builds it.
 
 Details:
 
-- A turret or shield group that already holds equipment keeps its own count; an
-  empty group is filled completely.
+- Replace all off: only empty groups are filled, each across all its slots.
+  Replace all on: every compatible group is replaced and filled across all its
+  slots. Clear empties every group of that kind and needs no blueprint.
 - Ammo, drones and every other part of a module's loadout are left untouched.
 - Nothing is applied until you confirm the module changes, so cancelling the
   menu changes nothing.
@@ -121,6 +125,8 @@ X4: 基石（X4: Foundations）扩展：在空间站建造菜单里一次性设�
 - 安装：把整个文件夹复制到 `<X4 安装目录>/extensions/station_module_loadout/`
 - 用法：打开己方空间站的建造菜单，点击左侧图标栏底部的方块按钮显示面板，选择
   炮塔和护盾，按"应用"，然后照常确认模块改变。面板默认隐藏。
+- 默认只填充空槽位；勾选"全部替换"后会连同已安装的装备一起替换并填满槽位，
+  此时两个下拉框还会提供"清空"选项，应用后清空所有模块的炮塔和/或护盾。
 - 兼容：面板默认隐藏且整体下移一行，并把自己的表格控件按对象身份移除，因此可以与
   GHOSTau's Station Planner 同时启用。
 - 数据：不写入存档，只修改空间站自身的建造计划；卸载后空间站保持原样。

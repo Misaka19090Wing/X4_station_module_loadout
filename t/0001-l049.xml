@@ -25,6 +25,9 @@
       <t id="15">Menge</t>
       <t id="16">Panel für Modulbewaffnung ausblenden</t>
       <t id="17">Panel für Modulbewaffnung einblenden</t>
+      <t id="18">Alles ersetzen</t>
+      <t id="19">An: ersetzt auch bereits installierte Geschütztürme und Schilde und bietet Leeren an. Aus: füllt nur leere Plätze.</t>
+      <t id="20">Leeren (alles entfernen)</t>
     </page>
   </add>
 </diff>

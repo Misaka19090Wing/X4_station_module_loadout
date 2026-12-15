@@ -1,7 +1,7 @@
 Station Module Loadout / 空间站模块配置
 ======================================
 Author / 作者: EterTaIn9_
-Version: 1.10 (2026-12-15)
+Version: 1.20 (2026-12-15)
 
 WHAT IT DOES / 作用
 -------------------
@@ -24,7 +24,14 @@ USING IT / 用法
    and/or shield.
    - Only equipment you own blueprints for is listed.
    - Only equipment that fits at least one module of this station is listed.
-3. Press Apply (应用). The list shows the modules affected and their slot counts.
+3. Press Apply (应用). By default only empty slots are filled. The list shows
+   the modules affected and their slot counts.
+   - Tick Replace all (全部替换) to overwrite equipment that is already
+     installed: every compatible slot is set to the chosen equipment and
+     filled.
+   - While Replace all is ticked, both dropdowns also offer Clear (清空); it
+     removes all turrets and/or shields from every module of the station and
+     needs no blueprint.
 4. Confirm the module changes with the game's own button, exactly as after any
    hand edit. The game prices the equipment and your builder builds it.
 
@@ -47,8 +54,9 @@ NOTES / 说明
 - Nothing is written to the savegame. The panel edits the station's
   construction plan, which the savegame already stores, so removing the mod
   leaves the station as it is.
-- A turret or shield group that already holds equipment keeps its own count; an
-  empty group is filled completely.
+- Replace all off: only empty groups are filled, each across all its slots.
+  Replace all on: every compatible group is replaced and filled across all its
+  slots. Clear empties every group of that kind.
 - Ammo, drones and every other part of a module's loadout are left untouched.
 - Nothing is applied until you confirm the module changes, so cancelling the
   menu changes nothing.

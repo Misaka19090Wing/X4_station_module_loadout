@@ -24,6 +24,9 @@
       <t id="15">Amount</t>
       <t id="16">Hide the module loadout panel</t>
       <t id="17">Show the module loadout panel</t>
+      <t id="18">Replace all</t>
+      <t id="19">On: replace installed turrets and shields too, and offer Clear. Off: only fill empty slots.</t>
+      <t id="20">Clear (remove all)</t>
     </page>
   </add>
 </diff>

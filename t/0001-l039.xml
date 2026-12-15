@@ -25,6 +25,9 @@
       <t id="15">Quantità</t>
       <t id="16">Nascondi il pannello dell'armamento dei moduli</t>
       <t id="17">Mostra il pannello dell'armamento dei moduli</t>
+      <t id="18">Sostituisci tutto</t>
+      <t id="19">Attivo: sostituisce anche torrette e scudi già installati e offre Svuota. Disattivo: riempie solo gli slot vuoti.</t>
+      <t id="20">Svuota (rimuovi tutto)</t>
     </page>
   </add>
 </diff>

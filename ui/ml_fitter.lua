@@ -50,6 +50,7 @@ local x4sml_t = {
     none = 6, module = 7, slots_t = 8, slots_s = 9,
     pick = 10, applied = 11, failed = 12, no_modules = 13, hint = 14,
     count = 15, tip_hide = 16, tip_show = 17,
+    replace = 18, tip_replace = 19, clear = 20,
 }
 
 local function x4sml_resolve(id)
@@ -103,6 +104,9 @@ local x4sml_state = {
     our_table = nil,
     status = nil,
     status_color = nil,
+    -- Replace all: off only fills empty slots; on overwrites installed equipment
+    -- too and adds the Clear entry to both dropdowns. Session memory like folded.
+    replace = false,
     -- START FOLDED. The panel shares its region with other build-menu mods (see
     -- x4sml_region()), and one that opens itself over somebody else's controls is the
     -- ruder default. The square toggle at the bottom of the left bar opens it, and
@@ -268,6 +272,22 @@ end
 -- The count to fit when a group currently holds nothing: every slot of the group.
 -- Vanilla's picker leaves the count alone and sets it to 1; a batch fit that put
 -- one turret in a four-slot group would be a worse answer than doing nothing.
+-- The module's CURRENT plan loadout, keyed by path and group. This is what the
+-- build menu will build, which is what "already installed" means for a planned
+-- module just as much as for a built one.
+local function x4sml_plan_group_map(list)
+    local map = {}
+    if type(list) == "table" then
+        for i = 1, #list do
+            local g = list[i]
+            if type(g) == "table" and type(g.path) == "string" and type(g.group) == "string" then
+                map[g.path .. "|" .. g.group] = g
+            end
+        end
+    end
+    return map
+end
+
 local function x4sml_apply_one(menu, entry)
     local turret, shield = x4sml_read_groups(entry.component or 0, entry.macro)
     if #turret == 0 and #shield == 0 then return false end
@@ -279,16 +299,34 @@ local function x4sml_apply_one(menu, entry)
     local plan = Helper.convertLoadout(entry.component or 0, entry.macro, load, nil, "UILoadout")
     if type(plan) ~= "table" then return false end
 
+    local current = {
+        turret = x4sml_plan_group_map(plan.turretgroup),
+        shield = x4sml_plan_group_map(plan.shieldgroup),
+    }
+    local replace = x4sml_state.replace
     local changed = false
+
     local function rebuild(groups, grouptype, want)
         local out = {}
+        local nowmap = current[grouptype]
         for i = 1, #groups do
             local g = groups[i]
-            local macro, count = g.macro, g.count
-            if want and x4sml_fits(entry.component or 0, entry.macro, g, grouptype, want) then
-                if macro ~= want then changed = true end
-                macro = want
-                if count <= 0 then count = g.total end
+            local now = nowmap[g.path .. "|" .. g.group]
+            local macro = (now and now.macro) or ""
+            local count = tonumber(now and now.count) or 0
+            if type(macro) ~= "string" then macro = "" end
+            if want == "clear" then
+                -- Clear ignores compatibility: it just empties every group.
+                if macro ~= "" or count > 0 then
+                    macro, count = "", 0
+                    changed = true
+                end
+            elseif want and x4sml_fits(entry.component or 0, entry.macro, g, grouptype, want) then
+                -- Without Replace, a group that already holds equipment keeps it.
+                if replace or macro == "" then
+                    if macro ~= want or count ~= g.total then changed = true end
+                    macro, count = want, g.total
+                end
             end
             out[i] = { macro = macro, count = count, path = g.path, group = g.group }
         end
@@ -416,6 +454,28 @@ local function x4sml_dropdown_row(ftable, label, options, current, on_pick)
     return row
 end
 
+-- A checkbox in vanilla's shape: label across every column but the last, box
+-- in the last one, and the engine hands the handler the state AFTER the click.
+local function x4sml_checkbox_row(ftable, label, checked, on_toggle, mouseover)
+    local row = ftable:addRow(true, {})
+    row[1]:setColSpan(X4SML_COLS - 1):createText(label, {
+        color = Color["text_normal"],
+        fontsize = Helper.standardFontSize,
+        mouseOverText = mouseover or "",
+    })
+    local box = row[math.max(2, X4SML_COLS)]
+    box:createCheckBox(checked and true or false, {
+        width = Helper.standardTextHeight,
+        height = Helper.standardTextHeight,
+        mouseOverText = mouseover or "",
+        active = true,
+    })
+    box.handlers.onClick = function(_, now)
+        on_toggle(now and true or false)
+    end
+    return row
+end
+
 local function x4sml_draw(frame, menu)
     -- Folded, the panel is not there at all: the left bar's square toggle is the
     -- only thing left on screen, and the whole region goes back to whatever else
@@ -461,10 +521,24 @@ local function x4sml_draw(frame, menu)
 
     x4sml_text_row(ftable, x4sml_resolve(x4sml_t.hint), "text_lowlight", true)
 
+    x4sml_checkbox_row(ftable, x4sml_resolve(x4sml_t.replace), x4sml_state.replace, function(now)
+        x4sml_state.replace = now
+        -- Clear only exists while replacing, and a selection that no longer has
+        -- an option must not survive the tick that removed the option.
+        if not now then
+            if x4sml_state.turret == "clear" then x4sml_state.turret = nil end
+            if x4sml_state.shield == "clear" then x4sml_state.shield = nil end
+        end
+        x4sml_state.status = nil
+        x4sml_redraw(menu)
+    end, x4sml_resolve(x4sml_t.tip_replace))
+
     local m = x4sml_model(menu)
     local none = x4sml_opt("none", x4sml_resolve(x4sml_t.none))
+    local clear = x4sml_opt("clear", x4sml_resolve(x4sml_t.clear))
 
     local turret_options = { none }
+    if x4sml_state.replace then turret_options[#turret_options + 1] = clear end
     for i = 1, #m.turrets do turret_options[#turret_options + 1] = x4sml_opt(m.turrets[i].macro, m.turrets[i].name) end
     x4sml_dropdown_row(ftable, x4sml_resolve(x4sml_t.turret), turret_options, x4sml_state.turret, function(id)
         x4sml_state.turret = (id ~= "none") and id or nil
@@ -473,6 +547,7 @@ local function x4sml_draw(frame, menu)
     end)
 
     local shield_options = { none }
+    if x4sml_state.replace then shield_options[#shield_options + 1] = clear end
     for i = 1, #m.shields do shield_options[#shield_options + 1] = x4sml_opt(m.shields[i].macro, m.shields[i].name) end
     x4sml_dropdown_row(ftable, x4sml_resolve(x4sml_t.shield), shield_options, x4sml_state.shield, function(id)
         x4sml_state.shield = (id ~= "none") and id or nil
