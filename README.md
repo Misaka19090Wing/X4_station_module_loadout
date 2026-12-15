@@ -1,5 +1,9 @@
 # Station Module Loadout
 
+![Station Module Loadout cover](SLM.png)
+
+> Tired of setting turrets and shields on hundreds of station modules one by one? Annoyed that vanilla loadouts often leave your modules without turrets? This mod might be for you.
+
 An extension for **X4: Foundations** that sets the turrets and shields of every
 module of a station at once, from inside the vanilla station build menu.
 

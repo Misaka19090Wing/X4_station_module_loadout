@@ -1,5 +1,8 @@
 Station Module Loadout / 空间站模块配置
 ======================================
+
+Tired of setting turrets and shields on hundreds of station modules one by one? Annoyed that vanilla loadouts often leave your modules without turrets? This mod might be for you.
+
 Author / 作者: EterTaIn9_
 Version: 1.20 (2026-12-15)
 
