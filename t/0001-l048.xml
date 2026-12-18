@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Polski. Page id 20261212 is reserved for this extension.
+     Nouns follow the game text: 1001/2, 1319, 56, 12704, 1202, 7919, 9001. -->
+<diff>
+  <add sel="/language">
+    <page id="20261212" title="Wyposażenie modułów stacji" descr="Ustawia wieżyczki i osłony wszystkich modułów stacji naraz, w menu budowy" voice="no">
+      <t id="1">Wyposażenie modułów stacji</t>
+      <t id="2">Wieżyczka</t>
+      <t id="3">Osłona</t>
+      <t id="4">Zastosuj</t>
+      <t id="5">Wyposaża każdy moduł stacji, który może to pomieścić, a następnie potwierdź zmiany modułu</t>
+      <t id="6">Nie zmieniaj</t>
+      <t id="7">Moduł</t>
+      <t id="8">Wieżyczki</t>
+      <t id="9">Osłony</t>
+      <t id="10">Wybierz wieżyczkę, osłonę lub obie.</t>
+      <t id="11">Zmienione moduły: %s</t>
+      <t id="12">Niezmienione moduły: %s</t>
+      <t id="13">Żaden moduł tej stacji nie ma slotów na wieżyczki ani osłony.</t>
+      <t id="14">Wyposażenie zostanie zapisane w planie budowy. Potwierdź zmiany modułu, aby je zbudować.</t>
+      <t id="15">Ilość</t>
+      <t id="16">Ukryj panel wyposażenia modułów</t>
+      <t id="17">Pokaż panel wyposażenia modułów</t>
+      <t id="18">Zamień wszystko</t>
+      <t id="19">Wł.: zamienia także zainstalowane wieżyczki i osłony oraz udostępnia Wyczyść. Wył.: wypełnia tylko puste sloty.</t>
+      <t id="20">Wyczyść (usuń wszystko)</t>
+    </page>
+  </add>
+</diff>

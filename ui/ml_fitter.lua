@@ -53,13 +53,43 @@ local x4sml_t = {
     replace = 18, tip_replace = 19, clear = 20,
 }
 
+-- Last-resort English text, identical to t/0001.xml, used only when ReadText
+-- cannot resolve the page (a missing or broken t/ file, or a language with
+-- no file of its own and no working base fallback). Without it the panel
+-- would show the engine's =ReadText<page>-<id>= placeholder instead of text.
+local X4SML_EN = {
+    [1] = "Station Module Loadout",
+    [2] = "Turret",
+    [3] = "Shield",
+    [4] = "Apply",
+    [5] = "Equip every module of the station that can take this equipment, then confirm the module changes",
+    [6] = "Do not change",
+    [7] = "Module",
+    [8] = "Turrets",
+    [9] = "Shields",
+    [10] = "Choose a turret, a shield, or both.",
+    [11] = "Modules changed: %s",
+    [12] = "Modules not changed: %s",
+    [13] = "No module of this station has turret or shield slots.",
+    [14] = "The equipment is written into the construction plan. Confirm the module changes to build it.",
+    [15] = "Amount",
+    [16] = "Hide the module loadout panel",
+    [17] = "Show the module loadout panel",
+    [18] = "Replace all",
+    [19] = "On: replace installed turrets and shields too, and offer Clear. Off: only fill empty slots.",
+    [20] = "Clear (remove all)",
+}
+
 local function x4sml_resolve(id)
     if type(ReadText) == "function" then
         local ok, s = pcall(ReadText, X4SML_PAGE, id)
-        if ok and type(s) == "string" and s ~= "" and s:sub(1, 1) ~= "{"
-           and s:sub(1, 14) ~= "Page not found" then return s end
+        if ok and type(s) == "string" and s ~= ""
+           and not s:match("^=ReadText%d+%-%d+=?$")
+           and s:sub(1, 1) ~= "{" and s:sub(1, 14) ~= "Page not found" then
+            return s
+        end
     end
-    return "{" .. X4SML_PAGE .. "," .. id .. "}"
+    return X4SML_EN[id] or ("{" .. X4SML_PAGE .. "," .. id .. "}")
 end
 
 -- Every sentence with a number in it goes through this: a translated string whose

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Türkçe. Page id 20261212 is reserved for this extension.
+     Nouns follow the game text: 1001/2, 1319, 56, 12704, 1202, 7919, 9001. -->
+<diff>
+  <add sel="/language">
+    <page id="20261212" title="İstasyon Modül Donanımı" descr="İnşaat menüsünde bir istasyonun tüm modüllerinin taret ve kalkanlarını tek seferde ayarlar" voice="no">
+      <t id="1">İstasyon Modül Donanımı</t>
+      <t id="2">Taret</t>
+      <t id="3">Kalkan</t>
+      <t id="4">Uygula</t>
+      <t id="5">Bu donanımı alabilen istasyonun tüm modüllerine takar, ardından modül değişikliklerini onaylar</t>
+      <t id="6">Değiştirme</t>
+      <t id="7">Modül</t>
+      <t id="8">Taretler</t>
+      <t id="9">Kalkanlar</t>
+      <t id="10">Bir taret, kalkan veya her ikisini seçin.</t>
+      <t id="11">Değiştirilen modüller: %s</t>
+      <t id="12">Değiştirilmeyen modüller: %s</t>
+      <t id="13">Bu istasyonun hiçbir modülünde taret veya kalkan yuvası yok.</t>
+      <t id="14">Donanım inşaat planına yazılır. İnşa etmek için modül değişikliklerini onayla.</t>
+      <t id="15">Adet</t>
+      <t id="16">Modül donanımı panelini gizle</t>
+      <t id="17">Modül donanımı panelini göster</t>
+      <t id="18">Tümünü değiştir</t>
+      <t id="19">Açık: takılı taret ve kalkanları da değiştirir ve Temizle seçeneğini sunar. Kapalı: yalnızca boş yuvaları doldurur.</t>
+      <t id="20">Temizle (tümünü kaldır)</t>
+    </page>
+  </add>
+</diff>

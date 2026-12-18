@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Čeština. Page id 20261212 is reserved for this extension.
+     Nouns follow the game text: 1001/2, 1319, 56, 12704, 1202, 7919, 9001. -->
+<diff>
+  <add sel="/language">
+    <page id="20261212" title="Vybavení modulů stanice" descr="Hromadně nastaví věže a štíty všech modulů stanice v menu stavby" voice="no">
+      <t id="1">Vybavení modulů stanice</t>
+      <t id="2">Věž</t>
+      <t id="3">Štít</t>
+      <t id="4">Použít</t>
+      <t id="5">Vybaví každý modul stanice, který toto vybavení pojme, a poté potvrďte změnu modulů</t>
+      <t id="6">Neměnit</t>
+      <t id="7">Modul</t>
+      <t id="8">Věže</t>
+      <t id="9">Štíty</t>
+      <t id="10">Vyberte věž, štít nebo obojí.</t>
+      <t id="11">Změněné moduly: %s</t>
+      <t id="12">Nezměněné moduly: %s</t>
+      <t id="13">Žádný modul této stanice nemá sloty pro věže ani štíty.</t>
+      <t id="14">Vybavení se zapíše do stavebního plánu. Potvrďte změnu modulů, aby se postavilo.</t>
+      <t id="15">Množství</t>
+      <t id="16">Skrýt panel vybavení modulů</t>
+      <t id="17">Zobrazit panel vybavení modulů</t>
+      <t id="18">Nahradit vše</t>
+      <t id="19">Zapnuto: nahradí i nainstalované věže a štíty a nabídne Vymazat. Vypnuto: vyplní jen prázdné sloty.</t>
+      <t id="20">Vymazat (odstranit vše)</t>
+    </page>
+  </add>
+</diff>

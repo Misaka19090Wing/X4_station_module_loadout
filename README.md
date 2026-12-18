@@ -8,11 +8,11 @@ An extension for **X4: Foundations** that sets the turrets and shields of every
 module of a station at once, from inside the vanilla station build menu.
 
 - **Author:** EterTaIn9_
-- **Version:** 1.20
+- **Version:** 1.30
 - **Source:** https://github.com/Misaka19090Wing/X4_station_module_loadout
 - **UI technique by:** GHOSTau (see [Credits](#credits))
 - **Requires:** X4: Foundations (base game). No other mods, no DLC.
-- **Languages:** English, German, French, Spanish, Italian, Russian, Simplified Chinese
+- **Languages:** all 16 shipped with X4: Foundations: English, German, French, Spanish, Italian, Russian, Czech, Polish, Portuguese (Brazil), Japanese, Korean, Simplified Chinese, Traditional Chinese, Turkish, Bulgarian, Ukrainian. A language without its own file falls back to the English base text.
 
 ## What it does
 
@@ -126,6 +126,7 @@ X4: 基石（X4: Foundations）扩展：在空间站建造菜单里一次性设�
 
 - 作者：EterTaIn9_
 - 源码：<https://github.com/Misaka19090Wing/X4_station_module_loadout>
+- 语言：覆盖 X4 自带的全部 16 种语言；没有独立语言文件的语言回退到英文基础文本（`t/0001.xml`），不会出现 ReadText。
 - 安装：把整个文件夹复制到 `<X4 安装目录>/extensions/station_module_loadout/`
 - 用法：打开己方空间站的建造菜单，点击左侧图标栏底部的方块按钮显示面板，选择
   炮塔和护盾，按"应用"，然后照常确认模块改变。面板默认隐藏。

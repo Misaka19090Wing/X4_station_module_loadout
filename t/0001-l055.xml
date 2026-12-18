@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Português (Brasil). Page id 20261212 is reserved for this extension.
+     Nouns follow the game text: 1001/2, 1319, 56, 12704, 1202, 7919, 9001. -->
+<diff>
+  <add sel="/language">
+    <page id="20261212" title="Equipamento dos módulos da estação" descr="Configura as torres e os escudos de todos os módulos de uma estação de uma vez, no menu de construção" voice="no">
+      <t id="1">Equipamento dos módulos da estação</t>
+      <t id="2">Torre</t>
+      <t id="3">Escudo</t>
+      <t id="4">Aplicar</t>
+      <t id="5">Equipa cada módulo da estação que possa receber este equipamento; depois, confirme as mudanças no módulo</t>
+      <t id="6">Não alterar</t>
+      <t id="7">Módulo</t>
+      <t id="8">Torres</t>
+      <t id="9">Escudos</t>
+      <t id="10">Escolha uma torre, um escudo ou ambos.</t>
+      <t id="11">Módulos alterados: %s</t>
+      <t id="12">Módulos não alterados: %s</t>
+      <t id="13">Nenhum módulo desta estação tem espaços de torres ou escudos.</t>
+      <t id="14">O equipamento é gravado no plano de construção. Confirme as mudanças no módulo para construí-lo.</t>
+      <t id="15">Quantidade</t>
+      <t id="16">Ocultar o painel de equipamento dos módulos</t>
+      <t id="17">Mostrar o painel de equipamento dos módulos</t>
+      <t id="18">Substituir tudo</t>
+      <t id="19">Ligado: substitui também torres e escudos já instalados e oferece Limpar. Desligado: preenche apenas espaços vazios.</t>
+      <t id="20">Limpar (remover tudo)</t>
+    </page>
+  </add>
+</diff>

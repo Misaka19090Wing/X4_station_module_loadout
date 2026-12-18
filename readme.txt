@@ -4,7 +4,7 @@ Station Module Loadout / 空间站模块配置
 Tired of setting turrets and shields on hundreds of station modules one by one? Annoyed that vanilla loadouts often leave your modules without turrets? This mod might be for you.
 
 Author / 作者: EterTaIn9_
-Version: 1.20 (2026-12-15)
+Version: 1.30 (2026-12-19)
 
 WHAT IT DOES / 作用
 -------------------
@@ -40,10 +40,15 @@ USING IT / 用法
 
 LANGUAGES / 语言
 ----------------
-English, German, French, Spanish, Italian, Russian and Simplified Chinese, the
-same set GHOSTau's Station Planner ships. English is the fallback for any other
-language.
-英语、德语、法语、西班牙语、意大利语、俄语、简体中文；其它语言回退到英语。
+All 16 languages X4: Foundations ships: English, German, French, Spanish,
+Italian, Russian, Czech, Polish, Portuguese (Brazil), Japanese, Korean,
+Simplified Chinese, Traditional Chinese, Turkish, Bulgarian and Ukrainian.
+t/0001.xml is the language-independent English fallback and is loaded for every
+language, so a language without its own file shows English, never ReadText.
+英语、德语、法语、西班牙语、意大利语、俄语、捷克语、波兰语、葡萄牙语（巴西）、
+日语、韩语、简体中文、繁体中文、土耳其语、保加利亚语、乌克兰语（游戏自带的全部 16 种语言）。
+t/0001.xml 是无语言后缀的英文回退文件，对任何语言都会加载；没有独立语言文件时显示
+英文而不是 ReadText。
 名词（炮塔/护盾/模块/应用/数量/确认模块改变）直接取自游戏自带的文本，所以和建造菜单里的用词一致。
 
 INSTALL / 安装
